@@ -2,7 +2,7 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
-from logic_utils import check_guess
+from logic_utils import check_guess, get_range_for_difficulty
 
 def test_new_game_resets_ended_game_status():
     app_path = Path(__file__).parents[1] / "app.py"
@@ -12,6 +12,11 @@ def test_new_game_resets_ended_game_status():
     app.button[1].click().run(timeout=15)
 
     assert app.session_state["status"] == "playing"
+
+def test_easy_range():
+    # Easy mode should use numbers from 1 to 20
+    result = get_range_for_difficulty("Easy")
+    assert result == (1, 20)
 
 def test_winning_guess():
     # If the secret is 50 and guess is 50, it should be a win
